@@ -223,17 +223,17 @@
                         if (t) {
                             var s = safeThumb(t);
                             if (s) thumbHtml = `<div style="width:140px;flex:0 0 140px;margin-right:12px;text-align:center;display:flex;align-items:center;justify-content:center;">
-                            <a href="${url}" target="_blank">
+                            <a href="${url}" target="_blank" rel="noopener noreferrer">
                                 <img src="${s}" alt="${titleText || ''}" style="max-width:140px;width:100%;height:auto;border-radius:4px;display:block;"/>
                             </a>
                         </div>`;
                         }
                     } catch (e) { }
-                    html += `<li style="margin-bottom:10px;display:flex;align-items:center;">${thumbHtml}<div style="flex:1;"><strong><a href="${url}" target="_blank" style="color:#0066cc;">${titleText}</a></strong></div></li>`;
+                    html += `<li style="margin-bottom:10px;display:flex;align-items:center;">${thumbHtml}<div style="flex:1;"><strong><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#0066cc;">${titleText}</a></strong></div></li>`;
                 });
                 html += '</ul>';
                 html += `<div style="margin-top:12px;text-align:center;">
-                <a href="${toAbsoluteUrl(window._browseBase + '#' + encodeURIComponent(matchField) + ':' + encodeURIComponent(polygonName))}" target="_blank" class="btn btn-primary" style="background:#0066cc;border:none;color:white;padding:10px 16px;border-radius:6px;font-size:16px;text-decoration:none;display:inline-block;">See More</a>
+                <a href="${toAbsoluteUrl(window._browseBase + '#' + encodeURIComponent(matchField) + ':' + encodeURIComponent(polygonName))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#0066cc;border:none;color:white;padding:10px 16px;border-radius:6px;font-size:16px;text-decoration:none;display:inline-block;">See More</a>
             </div>`;
             } else html += '<p>No related items found.</p>';
             html += '</div>';
@@ -250,7 +250,7 @@
             var ref = a.reference_url ? a.reference_url : (a.objectid ? window._itemsBase + a.objectid + '.html' : '#');
             var title = a.title || a.display_name || ref;
             var loc = a.location ? `<div style="font-size:90%;">${a.location}</div>` : '';
-            return { html: thumb + `<strong><a href="${toAbsoluteUrl(ref)}" target="_blank">${title}</a></strong>` + loc, title };
+            return { html: thumb + `<strong><a href="${toAbsoluteUrl(ref)}" target="_blank" rel="noopener noreferrer">${title}</a></strong>` + loc, title };
         }
 
         window.buildPolygonHtml = buildPolygonHtml;
@@ -305,7 +305,7 @@
                         loadScripts(['{{ "/assets/js/map-esri.js" | relative_url }}'])
                     );
                 } else if (window.mapProvider === 'embed') {
-                    document.getElementById('map').innerHTML = '<div style="position:relative;width:100%;height:100%;"><iframe width="100%" height="100%" allow="local-network-access allowfullscreen; geolocation" title="' + window.embedTitle + '" src="' + window.embedUrl + '" ></iframe><a href="' + window.fullMapUrl + '" target="_blank" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.8);padding:8px 12px;border:1px solid #ccc;border-radius:4px;text-decoration:none;color:#333;font-size:14px;z-index:1000;">View on MBMG GIS Data Hub</a></div>';
+                    document.getElementById('map').innerHTML = '<div style="position:relative;width:100%;height:100%;"><iframe width="100%" height="100%" allow="local-network-access allowfullscreen; geolocation" title="' + window.embedTitle + '" src="' + window.embedUrl + '" ></iframe><a href="' + window.fullMapUrl + '" target="_blank" rel="noopener noreferrer" style="position:absolute;top:10px;right:10px;background:rgba(255,255,255,0.8);padding:8px 12px;border:1px solid #ccc;border-radius:4px;text-decoration:none;color:#333;font-size:14px;z-index:1000;">View on MBMG GIS Data Hub</a></div>';
                 } else {
                     loadScripts([
                         '{{ "/assets/lib/leaflet/leaflet.js" | relative_url }}',
